@@ -10,7 +10,7 @@ jobs:
     name: Build and analyze
     runs-on: ubuntu-latest
     steps:
-      - uses: s4u/setup-maven-action@v1.12.0
+      - uses: s4u/setup-maven-action@ba34de01b7f4ba2ab8e2860df8993a29f4477056
         with:
           checkout-fetch-depth: 0  # Shallow clones should be disabled for a better relevancy of analysis
           java-version: 25
@@ -19,7 +19,7 @@ jobs:
           cache-prefix: ${{ runner.os }}-sonar
           maven-version: 3.9.16
       - name: maven-settings-xml-action
-        uses: whelk-io/maven-settings-xml-action@v22
+        uses: marcelrgberger/maven-settings-xml-action@acf2b8d12d81cd9119fe2a6175096ad6d1c645c2
         with:
           repositories: '[
                   { "id": "spring-milestone", "url": "https://repo.spring.io/milestone/"},
@@ -43,7 +43,7 @@ jobs:
           -Dsurefire.useFile=false
           -DbuildVersion=${{ env.RELEASE_VERSION }}
           -Dskip-sonarsource-repo=true
-          -Pjacoco -Djacoco.includes="org.ligoj.app.plugin.prov.doc.*"
+          -Pjacoco -Djacoco.includes="org.ligoj.app.plugin.doc.*"
           -Dsonar.projectKey="org.ligoj.plugin:plugin-prov-digitalocean"
           -Dsonar.javascript.exclusions="node_modules,dist"
           -Dsonar.host.url="https://sonarcloud.io"
